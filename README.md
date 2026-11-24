@@ -44,7 +44,7 @@ With no Firebase settings, the app runs in **demo mode**: games are stored in th
 
 ### Going live with Firebase
 
-1. Create a Firebase project. Turn on **Authentication → Anonymous** and **Firestore Database** (production mode).
+1. Create a Firebase project (this one is `dongles`). Turn on **Authentication → Anonymous** and **Firestore Database** (production mode).
 2. Register a **Web app** in the project, then copy `.env.example` to `.env` and fill in its config values. They aren't secrets, since every visitor's browser receives them. Commit `.env` so the deploy build gets them.
 3. Put the project id in `.firebaserc` (replace `SET-ME-firebase-project-id`).
 4. Publish `firestore.rules`: paste them into Firebase console → Firestore Database → Rules and click **Publish**, or run `npx firebase-tools deploy --only firestore:rules`.
