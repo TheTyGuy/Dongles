@@ -1,0 +1,213 @@
+/* Winter holiday skin. Everything is scoped to html[data-skin='winter'] so it only
+   applies when this skin is active. Unlayered CSS, so it wins over Tailwind's layers. */
+
+html[data-skin='winter'] {
+  --color-ink: #1d2b4a; /* midnight navy outlines */
+  --color-paper: #f3f7ff; /* fresh snow */
+  --color-paper-dark: #d9e4f7;
+  --color-white: #ffffff;
+  --color-pow: #c8102e; /* holly red */
+  --color-zap: #f2c14e; /* tinsel gold */
+  --color-boom: #1f7a4d; /* evergreen */
+  --color-zing: #2b8fb3; /* icicle blue */
+  --color-muted: #4a5a78;
+  --font-comic: 'Luckiest Guy', 'Bangers', Impact, sans-serif;
+  background: #0d1633;
+}
+
+/* The snowy village at night behind everything. */
+html[data-skin='winter'] body {
+  background: transparent;
+}
+html[data-skin='winter'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(to bottom, rgb(13 22 51 / 0) 60%, rgb(13 22 51 / 0.25)),
+    url('/skins/winter/landscape.svg') center bottom / cover no-repeat;
+}
+
+html[data-skin='winter'] .comic,
+html[data-skin='winter'] .btn,
+html[data-skin='winter'] .caption,
+html[data-skin='winter'] .scene-sign {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Frosted cards with an icy inner frame, a snow cap on top, and holly in the corner.
+   (Only panels without their own background color.) */
+html[data-skin='winter'] .panel {
+  position: relative;
+  border-color: #1d2b4a;
+  box-shadow: 4px 5px 0 0 rgb(13 22 51 / 0.6);
+}
+html[data-skin='winter'] .panel:not([class*='bg-']) {
+  background:
+    radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 70%),
+    linear-gradient(#fbfdff, #e6eefb);
+  box-shadow:
+    inset 0 0 0 3px #fbfdff,
+    inset 0 0 0 5px #a9c4ea,
+    4px 5px 0 0 rgb(13 22 51 / 0.6);
+}
+/* Snow drift sitting on the top edge. */
+html[data-skin='winter'] .panel:not([class*='bg-'])::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  right: 10px;
+  height: 18px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 100%, #fff 11px, transparent 12px),
+    radial-gradient(circle at 22% 100%, #fff 15px, transparent 16px),
+    radial-gradient(circle at 40% 100%, #fff 10px, transparent 11px),
+    radial-gradient(circle at 57% 100%, #fff 14px, transparent 15px),
+    radial-gradient(circle at 74% 100%, #fff 11px, transparent 12px),
+    radial-gradient(circle at 91% 100%, #fff 13px, transparent 14px);
+  filter: drop-shadow(0 -1px 0 #a9c4ea);
+}
+html[data-skin='winter'] .panel:not([class*='bg-'])::after {
+  content: '';
+  position: absolute;
+  right: -16px;
+  top: -18px;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  background: url('/skins/winter/holly.svg') center / contain no-repeat;
+}
+
+/* Buttons: candy red and evergreen, trimmed in gold. */
+html[data-skin='winter'] .btn {
+  border-color: #14203a;
+}
+html[data-skin='winter'] .btn-pow {
+  color: #fff;
+  background-image: linear-gradient(#e2283f, #9c0c22);
+  box-shadow:
+    inset 0 0 0 2px #f2c14e,
+    3px 4px 0 0 var(--color-ink);
+  text-shadow: 0 2px 0 rgb(13 22 51 / 0.55);
+}
+html[data-skin='winter'] .btn-boom,
+html[data-skin='winter'] .btn-zap {
+  color: #fff;
+  background-image: linear-gradient(#2b9a62, #15563a);
+  box-shadow:
+    inset 0 0 0 2px #f2c14e,
+    3px 4px 0 0 var(--color-ink);
+  text-shadow: 0 2px 0 rgb(13 22 51 / 0.5);
+}
+html[data-skin='winter'] .btn-plain {
+  background-image: linear-gradient(#ffffff, #e3ebf8);
+}
+
+/* Captions and signs become red ribbon banners with gold lettering edges. */
+html[data-skin='winter'] .caption,
+html[data-skin='winter'] .scene-sign {
+  color: #fff;
+  border-color: #5a0612;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 8px),
+    linear-gradient(#d61f37, #9c0c22);
+  box-shadow:
+    inset 0 3px 0 0 rgb(242 193 78 / 0.85),
+    inset 0 -3px 0 0 rgb(242 193 78 / 0.85),
+    3px 4px 0 0 rgb(13 22 51 / 0.65);
+  text-shadow: 0 2px 0 #5a0612;
+}
+html[data-skin='winter'] .caption {
+  border-radius: 6px;
+}
+html[data-skin='winter'] .scene-sign {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.3rem 1.5rem;
+  border: 3px solid #5a0612;
+  border-radius: 8px;
+}
+
+/* Text that sits directly on the night sky. */
+html[data-skin='winter'] .on-scene {
+  color: #fff;
+  text-shadow:
+    0 2px 0 #0d1633,
+    0 0 10px rgb(0 0 0 / 0.6);
+}
+html[data-skin='winter'] .on-scene a {
+  color: #fff;
+}
+
+/* The game header: midnight blue with a strand of lights. */
+html[data-skin='winter'] header.sticky {
+  border-color: #0a1128;
+  background:
+    radial-gradient(circle, #ff5a5a 3px, transparent 3.5px) 0 100% / 64px 8px repeat-x,
+    radial-gradient(circle, #ffd54a 3px, transparent 3.5px) 16px 100% / 64px 8px repeat-x,
+    radial-gradient(circle, #5ad1ff 3px, transparent 3.5px) 32px 100% / 64px 8px repeat-x,
+    radial-gradient(circle, #7dff8a 3px, transparent 3.5px) 48px 100% / 64px 8px repeat-x,
+    linear-gradient(#1f3168, #142247);
+}
+html[data-skin='winter'] header.sticky .chip,
+html[data-skin='winter'] header.sticky .btn {
+  background: #fbfdff;
+}
+html[data-skin='winter'] header.sticky .font-extrabold {
+  color: #fff;
+}
+
+html[data-skin='winter'] .input {
+  border-color: #2b3f6b;
+  background: #ffffff;
+}
+
+/* Dice: snow-white faces with an icy blue shade and navy outlines. */
+html[data-skin='winter'] .die {
+  border-color: #1d2b4a;
+  background-image: linear-gradient(#ffffff, #dfe9f8);
+  color: #1d2b4a;
+}
+
+/* Snow falling behind the app. */
+.falling-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.falling-snow span {
+  position: absolute;
+  top: -40px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.8);
+  animation: snow-fall linear infinite;
+}
+.falling-snow span.flake {
+  border-radius: 0;
+  box-shadow: none;
+  background: url('/skins/winter/flake.svg') center / contain no-repeat;
+}
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(28px, 55vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(-18px, 112vh, 0) rotate(240deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .falling-snow {
+    display: none;
+  }
+}

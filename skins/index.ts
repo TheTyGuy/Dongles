@@ -4,7 +4,7 @@
 //   - optional artwork in public/skins/<id>/
 // To change which skin is live, edit skin.config.ts and push.
 
-export type SkinId = 'classic' | 'fall';
+export type SkinId = 'classic' | 'fall' | 'winter';
 
 export interface Skin {
   id: SkinId;
@@ -17,6 +17,10 @@ export interface Skin {
   fallingLeaves: boolean;
   /** Leaves tucked around the big logo burst. */
   logoLeaves: boolean;
+  /** Snow falls behind the app. */
+  fallingSnow?: boolean;
+  /** Holly and snowflakes tucked around the big logo burst. */
+  logoHolly?: boolean;
 }
 
 export const SKINS: Record<SkinId, Skin> = {
@@ -37,6 +41,17 @@ export const SKINS: Record<SkinId, Skin> = {
     confetti: ['#b3261e', '#f0a020', '#d9661f', '#7a8b2e', '#fff3d6'],
     fallingLeaves: true,
     logoLeaves: true,
+  },
+  winter: {
+    id: 'winter',
+    name: 'Winter holiday',
+    description: 'A snowy village at night: falling snow, frosted cards, holly, candy-red and evergreen buttons, twinkly lights.',
+    themeColor: '#142247',
+    confetti: ['#c8102e', '#1f7a4d', '#f2c14e', '#ffffff', '#7fb8ff'],
+    fallingLeaves: false,
+    logoLeaves: false,
+    fallingSnow: true,
+    logoHolly: true,
   },
 };
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LogoLeaves } from '@/components/SkinDecor';
+import { LogoHolly, LogoLeaves } from '@/components/SkinDecor';
 import { useSkin } from '@/lib/useSkin';
 
 // Deterministic jagged starburst, like a comic "POW!" balloon.
@@ -67,7 +67,7 @@ export function Logo({ size = 'lg' }: { size?: 'sm' | 'lg' }) {
     );
   }
   return (
-    <Burst className="mx-auto aspect-square w-[min(92vw,27rem)] animate-pop-in" decor={skin.logoLeaves ? <LogoLeaves /> : null}>
+    <Burst className="mx-auto aspect-square w-[min(92vw,27rem)] animate-pop-in" decor={skin.logoLeaves ? <LogoLeaves /> : skin.logoHolly ? <LogoHolly /> : null}>
       <h1 className="-rotate-6" aria-label="Dongles">
         <span className="flex gap-[min(1vw,0.3rem)]">
           {LOGO.map((l, i) => (

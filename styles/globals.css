@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './skins/fall.css';
+@import './skins/winter.css';
 
 /* Dongles comic-book palette (shared with kaBINGO!). Deliberately light-only: it's printed on paper. */
 @theme {

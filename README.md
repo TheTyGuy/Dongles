@@ -57,7 +57,7 @@ After that, `.github/workflows/deploy.yml` tests and builds on every push and pu
 
 ## Skins
 
-The seasonal look system is the same as kaBINGO!'s. The live skin is one line in `skin.config.ts` (`'fall'` or `'classic'`). To preview one without switching, add `?skin=<id>` to any page address; `?skin=default` turns the preview off.
+The seasonal look system is the same as kaBINGO!'s. The live skin is one line in `skin.config.ts` (`'winter'`, `'fall'` or `'classic'`). To preview one without switching, add `?skin=<id>` to any page address; `?skin=default` turns the preview off.
 
 ## Code map
 
